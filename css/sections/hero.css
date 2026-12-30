@@ -141,17 +141,23 @@
     background-position: 24% 50%;
   }
 
+  /* um bloco só, no meio do espaço abaixo do nav */
   .offer {
-    justify-content: flex-start;
-    gap: 30px;
+    justify-content: center;
+    gap: 32px;
+    padding-block: calc(var(--nav-height) + 24px) 24px;
   }
 
   .offer__title {
-    font-size: calc(var(--container) * 0.215);
+    font-size: calc(var(--container) * 0.236);
   }
 
   .offer__details {
     flex-direction: column;
+  }
+
+  .offer__price {
+    text-wrap: balance;
   }
 
   .offer__terms {
