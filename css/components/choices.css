@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Choices
+   Lista de opções de escolha única.
+   ========================================================================== */
+
+.choices {
+  display: grid;
+  border-top: 1px solid var(--guide-line);
+}
+
+.choices__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--guide-line);
+  font-size: 21px;
+  letter-spacing: -0.01em;
+  text-align: left;
+  transition:
+    background-color 0.15s,
+    padding 0.2s;
+}
+
+.choices__mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-border-field);
+  border-radius: 50%;
+}
+
+.choices__item:hover,
+.choices__item[aria-pressed="true"] {
+  padding: 8px 16px;
+  background: rgba(155, 232, 234, 0.09);
+}
+
+.choices__item[aria-pressed="true"] .choices__mark {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .choices__item {
+    min-height: 54px;
+    font-size: 19px;
+  }
+}

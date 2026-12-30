@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Device frame
+   Encaixa um aparelho no grid: as linhas passam pelas quatro bordas dele e
+   seguem até o limite da coluna, com cruzes nos encontros.
+   ========================================================================== */
+
+.device-frame {
+  --band: clamp(44px, 9.4vh, 88px);
+  position: absolute;
+  inset: var(--nav-height) calc(-1 * var(--guide-edge)) 0 50%;
+  display: grid;
+  grid-template: var(--band) minmax(0, 1fr) var(--band) / 1fr min(430px, 72%) 1fr;
+}
+
+/* linhas horizontais, na largura toda da coluna */
+.device-frame::before {
+  content: "";
+  position: absolute;
+  inset: var(--band) 0;
+  border: solid var(--guide-line);
+  border-width: 1px 0;
+  pointer-events: none;
+}
+
+.device-frame__screen {
+  grid-area: 2 / 2;
+  min-height: 0;
+  outline: 1px solid var(--guide-line);
+}
+
+/* os cantos continuam as linhas verticais e levam as cruzes */
+.device-frame__corner {
+  position: relative;
+  border: 0 solid var(--guide-line);
+}
+
+.device-frame__corner::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  width: 13px;
+  height: 13px;
+  background: var(--cross);
+}
+
+.device-frame__corner--top-start {
+  grid-area: 1 / 1;
+  border-right-width: 1px;
+}
+
+.device-frame__corner--top-end {
+  grid-area: 1 / 3;
+  border-left-width: 1px;
+}
+
+.device-frame__corner--bottom-start {
+  grid-area: 3 / 1;
+  border-right-width: 1px;
+}
+
+.device-frame__corner--bottom-end {
+  grid-area: 3 / 3;
+  border-left-width: 1px;
+}
+
+.device-frame__corner--top-start::after {
+  right: -6px;
+  bottom: -7px;
+}
+
+.device-frame__corner--top-end::after {
+  left: -7px;
+  bottom: -7px;
+}
+
+.device-frame__corner--bottom-start::after {
+  right: -6px;
+  top: -6px;
+}
+
+.device-frame__corner--bottom-end::after {
+  left: -7px;
+  top: -6px;
+}
+
+@media (max-width: 800px) {
+  .device-frame {
+    position: relative;
+    inset: auto;
+    display: block;
+    min-height: 0;
+    margin: 0 calc(-1 * var(--guide-edge));
+  }
+
+  .device-frame::before,
+  .device-frame__corner {
+    display: none;
+  }
+
+  .device-frame__screen {
+    height: 100%;
+    outline: 0;
+    border-top: 1px solid var(--guide-line);
+  }
+}
+
+.is-static .device-frame {
+  position: relative;
+  inset: auto;
+}
+
+.is-static .device-frame__screen {
+  height: auto;
+}
+
+@media (min-width: 801px) {
+  .is-static .device-frame {
+    grid-column: 2;
+  }
+}

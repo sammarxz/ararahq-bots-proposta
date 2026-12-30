@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Site footer
+   Colunas de links e a marca desenhada em matriz de pontos.
+   ========================================================================== */
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding: 88px 0 64px;
+}
+
+.site-footer__brand {
+  max-width: 320px;
+}
+
+.site-footer__tagline {
+  margin: 18px 0 10px;
+  color: var(--text-muted);
+}
+
+.site-footer__cta {
+  font-size: 16px;
+}
+
+.site-footer__heading {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.site-footer__link {
+  display: block;
+  padding: 7px 0;
+  font-size: 16px;
+}
+
+.site-footer__link:hover,
+.site-footer__top:hover {
+  color: var(--accent);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px calc((var(--vw) - var(--container)) / 2);
+  border-top: 1px solid var(--guide-line);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.site-footer__wordmark {
+  display: block;
+  width: 100%;
+  height: clamp(110px, 15.5vw, 250px);
+  border-top: 1px solid var(--guide-line);
+}
+
+@media (max-width: 800px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 64px 0 48px;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Report
+   Janela com o exemplo de diagnóstico.
+   ========================================================================== */
+
+.report {
+  width: min(720px, calc(100vw - 32px));
+  max-height: min(860px, calc(100dvh - 32px));
+  margin: auto;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+
+.report::backdrop {
+  background: rgba(5, 10, 11, 0.78);
+}
+
+.report__sheet {
+  --sheet-pad: 40px;
+  display: grid;
+  gap: 14px;
+  padding: 0 var(--sheet-pad) var(--sheet-pad);
+  font-size: 16px;
+  color: #36474a;
+}
+
+.report__bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 calc(-1 * var(--sheet-pad));
+  padding: 12px 20px 12px var(--sheet-pad);
+  background: var(--surface);
+  border-bottom: 1px solid var(--guide-line);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.report__close {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.report__eyebrow {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.report__title {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.report__heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.report__strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.report__meter {
+  height: 18px;
+  background: linear-gradient(90deg, var(--accent) 80%, #bfe0e2 80%);
+}
+
+.report__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 14px;
+}
+
+.report__share {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.report__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--guide-line);
+}
+
+.report__row--total {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.report__amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.report__closing {
+  padding-top: 16px;
+  border-top: 1px solid var(--guide-line);
+}
+
+@media (max-width: 800px) {
+  .report__sheet {
+    --sheet-pad: 22px;
+  }
+
+  .report__bar {
+    padding-block: 8px;
+    padding-right: 10px;
+  }
+
+  .report__split {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

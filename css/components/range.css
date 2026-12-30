@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Range
+   Controle deslizante. --range-fill é a parte preenchida da trilha.
+   ========================================================================== */
+
+.range {
+  font-size: 17px;
+}
+
+.range__input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 50% / var(--range-fill, 26%) 2px no-repeat,
+    linear-gradient(rgba(155, 232, 234, 0.24), rgba(155, 232, 234, 0.24)) 0 50% / 100% 2px no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.range__input:active {
+  cursor: grabbing;
+}
+
+.range__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.range__input::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+/* o foco aparece no botão, não na caixa inteira */
+.range__input:focus-visible {
+  outline: 0;
+}
+
+.range__input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.range__input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.range__ticks {
+  position: relative;
+  height: 20px;
+  margin: -6px 13px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.range__tick {
+  position: absolute;
+  left: calc(var(--at) * 100%);
+  translate: -50% 0;
+}
