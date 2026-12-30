@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Closing (08 · chamada final)
+   Campo de ícones de mensagem nas bordas, com o centro livre para o texto.
+   O título é digitado quando a seção aparece.
+   ========================================================================== */
+
+.closing {
+  --field-mask: radial-gradient(ellipse 46% 52% at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.25) 45%, #000 100%);
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px var(--page-margin);
+  overflow: clip;
+  text-align: center;
+}
+
+.closing__field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: var(--field-mask);
+  mask-image: var(--field-mask);
+}
+
+.closing__content {
+  position: relative;
+  z-index: 4;
+  max-width: 1160px;
+}
+
+.closing__title {
+  position: relative;
+  font-size: clamp(38px, 4.6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.closing__line {
+  display: block;
+  text-wrap: balance;
+}
+
+.closing__line--accent {
+  color: var(--accent);
+}
+
+/* cada letra já ocupa o seu lugar: nada se desloca enquanto digita */
+.is-animated .closing__letter:not(.is-visible) {
+  color: transparent;
+}
+
+/* aceso enquanto digita, piscando quando para */
+.closing__cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.5em;
+  height: 0.82em;
+  margin: 0.235em 0 0 0.08em;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+.closing__cursor.is-typing {
+  animation: none;
+}
+
+.closing__text {
+  max-width: 34em;
+  margin: 24px auto 32px;
+  font-size: 18px;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.closing__note {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 800px) {
+  /* ícones só no topo e na base, para não passarem por trás do texto */
+  .closing {
+    --field-mask: linear-gradient(
+      #000 0,
+      #000 60px,
+      transparent 142px,
+      transparent calc(100% - 122px),
+      #000 calc(100% - 50px)
+    );
+    min-height: 88vh;
+    padding: 150px var(--page-margin) 130px;
+  }
+
+  .closing__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}

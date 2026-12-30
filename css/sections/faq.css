@@ -1,0 +1,60 @@
+/* ==========================================================================
+   FAQ (07 · perguntas)
+   Coluna de abertura à esquerda, com a saída para uma pessoa no pé, e a lista
+   à direita.
+   ========================================================================== */
+
+.faq__content {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+}
+
+.faq__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 56px;
+  padding: 120px 48px 72px 0;
+  border-right: 1px solid var(--guide-line);
+}
+
+.faq__title {
+  max-width: 6em;
+  margin-left: -0.04em;
+  font-size: calc(var(--container) * 0.05);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.faq__more {
+  max-width: 15em;
+  margin-bottom: 16px;
+  color: var(--text-muted);
+}
+
+.faq__list {
+  margin-right: calc(-1 * var(--guide-edge));
+  padding: var(--nav-height) 0 72px;
+}
+
+@media (max-width: 800px) {
+  .faq__content {
+    display: block;
+  }
+
+  .faq__intro {
+    gap: 28px;
+    padding: 72px 0 36px;
+    border: 0;
+  }
+
+  .faq__title {
+    font-size: calc(var(--container) * 0.135);
+  }
+
+  .faq__list {
+    margin: 0;
+    padding: 0 0 40px;
+    border-top: 1px solid var(--guide-line);
+  }
+}

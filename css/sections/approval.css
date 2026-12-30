@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Approval (03 · você autoriza)
+   A conversa resolve um pedido por vez e risca a vaga na placa. Com as quatro
+   riscadas, o fio solta e a placa cai na frente do texto.
+   ========================================================================== */
+
+.approval {
+  height: 720vh;
+}
+
+.approval__stage {
+  touch-action: pan-y;
+}
+
+.approval__sign {
+  z-index: 3;
+}
+
+.approval__content {
+  height: 100%;
+}
+
+.approval__content::before {
+  top: var(--nav-height);
+}
+
+.approval__title {
+  align-self: end;
+  margin-left: -0.04em;
+  padding-bottom: var(--stage-pad);
+  font-size: min(calc(var(--container) * 0.06), 10.4vh);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.approval__title-accent {
+  display: block;
+  color: var(--accent);
+}
+
+/* entra no lugar da placa, depois que ela cai */
+.approval__outro {
+  position: absolute;
+  top: calc(var(--nav-height) + clamp(40px, 9vh, 96px));
+  left: 0;
+  width: 44%;
+  font-size: min(calc(var(--container) * 0.043), 7vh);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.3s,
+    transform 0.5s var(--ease-soft);
+}
+
+.approval__outro.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 800px) {
+  /* --sign-space é a altura reservada para a placa, medida no script */
+  .approval__content {
+    display: grid;
+    grid-template: auto 1fr / 1fr;
+    padding-top: var(--sign-space, 300px);
+  }
+
+  .approval__title {
+    padding-bottom: 18px;
+    font-size: min(calc(var(--container) * 0.118), 6vh);
+  }
+
+  .approval__outro {
+    top: calc(var(--nav-height) + 28px);
+    width: 100%;
+    font-size: calc(var(--container) * 0.088);
+  }
+}
+
+.is-static .approval__stage {
+  height: auto;
+  overflow: visible;
+}
+
+.is-static .approval__sign {
+  display: none;
+}
+
+.is-static .approval__content {
+  padding-top: var(--nav-height);
+}
+
+.is-static .approval__title {
+  position: sticky;
+  top: var(--nav-height);
+  align-self: start;
+  padding-top: clamp(48px, 11vh, 118px);
+}
+
+.is-static .approval__outro {
+  position: static;
+  grid-column: 1;
+  width: auto;
+  padding-bottom: 64px;
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 800px) {
+  .is-static .approval__content {
+    grid-template: none / 1fr;
+  }
+
+  .is-static .approval__title {
+    position: static;
+  }
+
+  .is-static .approval__outro {
+    padding-bottom: 40px;
+  }
+}

@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Hero (01 · a placa)
+   A placa ocupa a tela, encolhe com o scroll e a arara a leva embora. A oferta
+   aparece no espaço que ela deixa.
+   ========================================================================== */
+
+.hero {
+  height: 640vh;
+}
+
+.hero__plumage {
+  position: absolute;
+  inset: 0;
+  background: url("../../assets/img/plumagem.webp") 50% 20% / cover;
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+
+/* véu sobre a plumagem, terminando na cor da próxima seção */
+.hero__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 13, 15, 0.55) 0%,
+    rgba(3, 13, 15, 0.15) 30%,
+    rgba(3, 13, 15, 0.45) 70%,
+    var(--color-bg) 100%
+  );
+}
+
+/* Oferta ----------------------------------------------------------------------- */
+
+.offer {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--nav-height) + clamp(24px, 6vh, 64px)) 0 var(--stage-pad);
+}
+
+.offer__title {
+  margin-left: -0.06em;
+  font-size: min(calc(var(--container) * 0.186), 27vh);
+  line-height: 0.93;
+  letter-spacing: -0.052em;
+}
+
+.offer__line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.offer__line--accent {
+  color: var(--accent);
+}
+
+.offer__details {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px 48px;
+  will-change: transform, opacity;
+}
+
+.offer__text {
+  max-width: 460px;
+}
+
+.offer__lead {
+  margin-top: -0.32em;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.45;
+}
+
+.offer__price {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+.offer__amount {
+  color: var(--color-gold);
+}
+
+.offer__action {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.offer__terms {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Camadas fixas ------------------------------------------------------------------
+   Voo: cauda da arara, placa e corpo da arara, nessa ordem.
+   Sobreposição: o nav e a dica em tinta, recortados no tamanho da placa. */
+
+.hero__flight,
+.hero__overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}
+
+.hero__flight {
+  z-index: 31;
+  overflow: hidden;
+}
+
+.hero__overlay {
+  z-index: 32;
+  color: var(--text);
+}
+
+.hero__overlay .button {
+  pointer-events: auto;
+}
+
+.hero__hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(26px, 4.4vh, 44px);
+  font-size: 15px;
+  font-weight: 500;
+  translate: -50% 0;
+}
+
+@media (max-width: 800px) {
+  .hero__plumage {
+    background-position: 24% 50%;
+  }
+
+  .offer {
+    justify-content: flex-start;
+    gap: 30px;
+  }
+
+  .offer__title {
+    font-size: calc(var(--container) * 0.215);
+  }
+
+  .offer__details {
+    flex-direction: column;
+  }
+
+  .offer__terms {
+    font-size: 14px;
+  }
+}
+
+.is-animated .hero__flight,
+.is-animated .hero__overlay {
+  display: block;
+}
+
+/* a oferta espera a placa sair */
+.is-animated .offer__line,
+.is-animated .offer__details {
+  opacity: 0;
+}
