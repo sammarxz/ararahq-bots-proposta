@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Themes
+   Cada seção declara seu tema em data-theme. O nav veste o tema da seção que
+   está atrás dele, então as cores de fundo, texto, linhas e botões vêm todas
+   daqui, e nenhum componente precisa saber em que seção está.
+   ========================================================================== */
+
+:root,
+[data-theme] {
+  --surface: var(--color-bg);
+  --text: var(--color-text);
+  --text-muted: var(--color-text-muted);
+  --accent: var(--color-mint);
+  --control-bg: var(--color-white);
+  --control-text: var(--color-ink);
+  --control-bg-hover: var(--color-mint);
+  --guide-line: rgba(155, 232, 234, 0.11);
+  --guide-cross: rgba(238, 245, 245, 0.5);
+
+  /* Camadas das linhas-guia: bordas do container e cruzes nas interseções.
+     Ficam aqui, e não nos tokens, para serem recalculadas com as cores do tema. */
+  --guide-sides:
+    linear-gradient(var(--guide-line), var(--guide-line)) left var(--guide-x) top 0 / 1px 100% no-repeat,
+    linear-gradient(var(--guide-line), var(--guide-line)) right var(--guide-x) top 0 / 1px 100% no-repeat;
+  --guide-crosses:
+    linear-gradient(var(--guide-cross), var(--guide-cross)) left calc(var(--guide-x) - 6px) top 6px / 13px 1px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) left var(--guide-x) top 0 / 1px 13px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) right calc(var(--guide-x) - 6px) top 6px / 13px 1px
+      no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) right var(--guide-x) top 0 / 1px 13px no-repeat;
+  --cross:
+    linear-gradient(var(--guide-cross), var(--guide-cross)) 50% 50% / 13px 1px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) 50% 50% / 1px 13px no-repeat;
+}
+
+/* Claro */
+[data-theme="paper"] {
+  --surface: var(--color-paper);
+  --text: var(--color-ink);
+  --text-muted: var(--color-ink-muted);
+  --accent: var(--color-teal-strong);
+  --control-bg: var(--color-board);
+  --control-text: var(--color-white);
+  --control-bg-hover: var(--color-teal-strong);
+  --guide-line: rgba(10, 15, 16, 0.1);
+  --guide-cross: rgba(10, 15, 16, 0.45);
+}
+
+/* Azul profundo */
+[data-theme="deep"] {
+  --surface: var(--color-deep);
+}
+
+/* Teal */
+[data-theme="teal"] {
+  --surface: var(--color-teal-strong);
+  --text: var(--color-white);
+  --text-muted: #e3f2f2;
+  --guide-line: rgba(155, 232, 234, 0.24);
+  --guide-cross: rgba(238, 245, 245, 0.6);
+}
+
+/* Nav sobre a plumagem do hero */
+[data-theme="plumage"] {
+  --surface: transparent;
+}
+
+/* Nav sobre a placa */
+[data-theme="gold"] {
+  --surface: transparent;
+  --text: var(--color-ink);
+  --accent: var(--color-ink);
+  --control-bg: var(--color-ink);
+  --control-text: var(--color-text);
+  --guide-line: transparent;
+  --guide-cross: transparent;
+}

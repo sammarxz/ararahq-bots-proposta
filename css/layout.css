@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Layout
+   Container, linhas-guia, cruzes e as cenas presas ao scroll.
+   ========================================================================== */
+
+.container {
+  width: var(--container);
+  margin: 0 auto;
+}
+
+/* Seções -------------------------------------------------------------------- */
+
+.section {
+  position: relative;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Linhas-guia: bordas do container, divisa no topo e cruzes nas interseções */
+.guides::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-top: 1px solid var(--guide-line);
+  background: var(--guide-sides);
+}
+
+.guides::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0 auto;
+  z-index: 3;
+  height: 13px;
+  pointer-events: none;
+  background: var(--guide-crosses);
+}
+
+/* Só as bordas laterais, sem divisa no topo */
+.guides--sides::before {
+  border-top: 0;
+}
+
+.guides--sides::after {
+  content: none;
+}
+
+/* Cruz solta, para as divisórias internas de uma seção */
+.cross {
+  position: absolute;
+  z-index: 2;
+  top: -7px;
+  left: -6px;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  background: var(--cross);
+}
+
+.cross--center {
+  left: calc(50% - 6px);
+}
+
+.cross--end {
+  left: auto;
+  right: -6px;
+}
+
+/* Duas colunas com divisória no meio ------------------------------------------ */
+
+.columns {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.columns::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid var(--guide-line);
+}
+
+/* Cenas ------------------------------------------------------------------------
+   A seção é alta e o palco fica preso (sticky) enquanto o scroll avança a cena. */
+
+.scroll-scene__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+/* Canvas que cobre o palco inteiro */
+.canvas-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 800px) {
+  .columns {
+    display: block;
+  }
+
+  .columns::before {
+    content: none;
+  }
+}
+
+/* Movimento reduzido: nada fica preso, cada seção mostra o estado final */
+.is-static .scroll-scene {
+  height: auto;
+}
+
+.is-static .scroll-scene__stage {
+  position: relative;
+}

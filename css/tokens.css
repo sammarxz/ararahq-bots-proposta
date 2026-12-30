@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Tokens
+   Cores, tipografia, grid e curvas usadas em toda a página.
+   ========================================================================== */
+
+:root {
+  /* Superfícies */
+  --color-bg: #050a0b;
+  --color-surface-2: #0b1416;
+  --color-surface-3: #132125;
+  --color-deep: #0b2a31;
+  --color-board: #0f343d;
+  --color-paper: #fbfcfc;
+
+  /* Texto */
+  --color-text: #eef5f5;
+  --color-text-muted: #a7b6b8;
+  --color-ink: #0a1414;
+  --color-ink-muted: #465659;
+  --color-white: #fff;
+
+  /* Bordas */
+  --color-border-strong: #2d4246;
+  --color-border-field: #6d8285;
+
+  /* Marca */
+  --color-teal: #1c99a7;
+  --color-teal-strong: #136f7a;
+  --color-mint: #9be8ea;
+  --color-gold: #f3b64b;
+  --color-gold-edge: #94620f;
+  --color-error: #ff9d8a;
+
+  /* Tipografia */
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-sign: "Barlow Condensed", Impact, sans-serif;
+
+  /* Grid da página.
+     --vw recebe a largura real do viewport via JS (sem a barra de rolagem). */
+  --vw: 100vw;
+  --page-margin: clamp(20px, 6vw, 120px);
+  --container: min(1280px, calc(var(--vw) - 2 * var(--page-margin)));
+  --guide-x: max(10px, calc((var(--vw) - var(--container)) / 2 - 28px));
+  --guide-edge: calc((var(--vw) - var(--container)) / 2 - var(--guide-x));
+  --nav-height: 72px;
+
+  /* Distâncias que se repetem entre seções */
+  --column-gap: 56px;
+  --stage-pad: clamp(40px, 7vh, 72px);
+
+  /* Curvas */
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (max-width: 800px) {
+  :root {
+    --nav-height: 60px;
+  }
+}

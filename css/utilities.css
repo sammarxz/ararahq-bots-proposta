@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Utilities
+   Carregado por último, para valer sobre o estilo base dos componentes.
+   ========================================================================== */
+
+@media (max-width: 800px) {
+  .u-wide-only {
+    display: none;
+  }
+}
