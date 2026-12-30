@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050A0B">
+  <meta name="description" content="A IA da Arara faz o trabalho de computador e telefone das vagas que você ia abrir. A partir de R$ 20 mil por mês, com a implantação incluída.">
+  <title>AraraHQ · Pode tirar a placa</title>
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Geist:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/site-nav.css">
+  <link rel="stylesheet" href="css/components/sign.css">
+  <link rel="stylesheet" href="css/components/range.css">
+  <link rel="stylesheet" href="css/components/device-frame.css">
+  <link rel="stylesheet" href="css/components/chat.css">
+  <link rel="stylesheet" href="css/components/choices.css">
+  <link rel="stylesheet" href="css/components/field.css">
+  <link rel="stylesheet" href="css/components/accordion.css">
+  <link rel="stylesheet" href="css/components/report.css">
+  <link rel="stylesheet" href="css/components/site-footer.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/cost.css">
+  <link rel="stylesheet" href="css/sections/approval.css">
+  <link rel="stylesheet" href="css/sections/timeline.css">
+  <link rel="stylesheet" href="css/sections/guarantee.css">
+  <link rel="stylesheet" href="css/sections/booking.css">
+  <link rel="stylesheet" href="css/sections/faq.css">
+  <link rel="stylesheet" href="css/sections/closing.css">
+  <link rel="stylesheet" href="css/utilities.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body id="topo">
+  <a class="skip-link" href="#conteudo" data-native>Pular para o conteúdo</a>
+
+  <!-- Ícones usados na conversa -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 11 5-3.3a.6.6 0 0 1 1 .5v7.6a.6.6 0 0 1-1 .5l-5-3.3"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M6 3.5h2.6a1 1 0 0 1 1 .7l1 3a1 1 0 0 1-.3 1.1L8.7 9.7a12 12 0 0 0 5.6 5.6l1.4-1.6a1 1 0 0 1 1.1-.3l3 1a1 1 0 0 1 .7 1V18a2.5 2.5 0 0 1-2.7 2.5A16 16 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5Z"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15"/></symbol>
+    <symbol id="icon-sticker" viewBox="0 0 24 24"><path d="M20 12.5V8a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h4.5M20 12.5 12.5 20M20 12.5h-3.5a4 4 0 0 0-4 4V20"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4.8 7.5h2.4l1.3-2a1.5 1.5 0 0 1 1.2-.7h4.6a1.5 1.5 0 0 1 1.2.7l1.3 2h2.4a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H4.8a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24"><path d="M12 3.5a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.5a3 3 0 0 1 3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></symbol>
+    <symbol id="icon-call" viewBox="0 0 24 24"><path d="M6 3.5h3l1.6 4.2-2 1.5a11.5 11.5 0 0 0 5.7 5.7l1.5-2 4.2 1.6v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="icon-document" viewBox="0 0 24 24"><path d="M6.5 3h7L18 7.5V21H6.5zM13.5 3v4.5H18M9.5 12h5M9.5 15.5h5"/></symbol>
+    <symbol id="icon-read" viewBox="0 0 18 12"><path d="m1 6.5 3.2 3.2L11 2.5M7.6 9l.9.7L15.7 2.5"/></symbol>
+  </svg>
+
+  <header class="site-nav" data-nav data-theme="dark">
+    <span class="site-nav__progress" data-ref="progress" aria-hidden="true"></span>
+    <div class="site-nav__inner container" data-ref="container">
+      <a class="site-nav__brand" href="#topo" aria-label="AraraHQ, voltar ao topo"><span class="site-nav__logo"></span></a>
+      <a class="button button--sm" href="#agendar"><span>Fazer a conta<span class="u-wide-only"> das vagas</span></span> <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- 01 · A placa -->
+    <section class="hero section scroll-scene" data-scene="hero" data-theme="dark" data-nav-theme="plumage">
+      <div class="hero__stage scroll-scene__stage" data-ref="stage">
+        <div class="hero__plumage" data-ref="plumage" aria-hidden="true"></div>
+        <div class="offer container">
+          <h1 class="offer__title">
+            <span class="offer__line" data-ref="offerLine">Pode tirar</span>
+            <span class="offer__line offer__line--accent" data-ref="offerLine">a placa.</span>
+          </h1>
+          <div class="offer__details" data-ref="offerDetails">
+            <div class="offer__text">
+              <p class="offer__lead">A IA da Arara faz o trabalho de computador e telefone dessas vagas.</p>
+              <p class="offer__price">A partir de <strong class="offer__amount">R$&nbsp;20&nbsp;mil</strong>/mês, implantação incluída.</p>
+            </div>
+            <div class="offer__action">
+              <a class="button button--lg button--face" href="#agendar">
+                <img class="button__face" src="assets/img/micael-marques.webp" alt="" width="44" height="44">
+                Fazer a conta das vagas <span aria-hidden="true">→</span>
+              </a>
+              <p class="offer__terms">30 min com Micael Marques, fundador. Sem custo.<br>Não se pagou em 90 dias, paramos de cobrar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voo: cauda da arara, placa e corpo da arara, nessa ordem -->
+      <div class="hero__flight" data-ref="flight" aria-hidden="true">
+        <canvas class="canvas-layer" data-ref="back"></canvas>
+        <div class="sign" data-ref="sign">
+          <span class="sign__hole"></span>
+          <span class="sign__hole sign__hole--end"></span>
+          <div class="sign__lettering" data-ref="lettering">
+            <span class="sign__line" data-ref="line">CONTRATA-SE</span>
+            <span class="sign__line sign__line--wide" data-ref="line">VENDEDOR · ATENDENTE</span>
+            <span class="sign__line sign__line--wide" data-ref="line">COMPRADOR · FINANCEIRO</span>
+            <span class="sign__line sign__line--narrow" data-ref="line">VENDEDOR</span>
+            <span class="sign__line sign__line--narrow" data-ref="line">ATENDENTE</span>
+            <span class="sign__line sign__line--narrow" data-ref="line">COMPRADOR</span>
+            <span class="sign__line sign__line--narrow" data-ref="line">FINANCEIRO</span>
+          </div>
+        </div>
+        <canvas class="canvas-layer" data-ref="front"></canvas>
+      </div>
+
+      <!-- Cópia do nav em tinta: só aparece onde a placa cobre a tela -->
+      <div class="hero__overlay" data-ref="overlay" data-theme="gold" aria-hidden="true">
+        <div class="site-nav site-nav--overlay">
+          <span class="site-nav__progress" data-ref="progress"></span>
+          <div class="site-nav__inner container">
+            <span class="site-nav__logo"></span>
+            <a class="button button--sm" href="#agendar" tabindex="-1"><span>Fazer a conta<span class="u-wide-only"> das vagas</span></span> <span>→</span></a>
+          </div>
+        </div>
+        <p class="hero__hint" data-ref="hint">Role para baixo <span>↓</span></p>
+      </div>
+    </section>
+
+    <!-- 02 · O custo -->
+    <section class="cost section scroll-scene guides" id="custo" data-scene="cost" data-theme="dark" data-anchor-offset="1.45">
+      <div class="cost__stage scroll-scene__stage" data-ref="stage">
+        <canvas class="canvas-layer" data-ref="signs" aria-hidden="true"></canvas>
+        <div class="cost__content container">
+          <div class="cost__panel">
+            <span class="cross"></span>
+            <span class="cross cross--center"></span>
+            <span class="cross cross--end"></span>
+            <p class="cost__value" data-ref="value">
+              <span class="cost__unit">R$</span>
+              <span class="cost__number" data-ref="number">31</span>
+              <span class="cost__unit" data-ref="unit">mil</span>
+            </p>
+            <div class="cost__text">
+              <h2 class="cost__title">por mês é o que <span data-ref="phrase">essas vagas custariam</span>.</h2>
+              <p class="cost__lead">O diagnóstico mede quanto desse trabalho a IA assume.</p>
+              <div class="cost__range range">
+                <label for="vagas"><strong data-ref="count">5 vagas</strong> que você ia abrir</label>
+                <input class="range__input" id="vagas" type="range" min="0" max="1000" step="1" value="259" data-ref="range">
+                <p class="range__ticks" aria-hidden="true">
+                  <span class="range__tick" style="--at: 0">1</span>
+                  <span class="range__tick" style="--at: 0.259">5</span>
+                  <span class="range__tick" style="--at: 0.6295">50</span>
+                  <span class="range__tick" style="--at: 1">500</span>
+                </p>
+              </div>
+              <p class="cost__note">Salário médio de R$&nbsp;3.500. Estimativa, com 75% de encargos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Você autoriza -->
+    <section class="approval section scroll-scene guides" id="autoriza" data-scene="approval" data-theme="paper">
+      <div class="approval__stage scroll-scene__stage" data-ref="stage">
+        <canvas class="approval__sign canvas-layer" data-ref="sign" aria-hidden="true"></canvas>
+        <div class="approval__content columns container">
+          <h2 class="approval__title">Você autoriza. <span class="approval__title-accent">A Arara faz.</span></h2>
+          <p class="approval__outro" data-ref="outro">Entregas, equipe, gestão e onde mais você precisar.</p>
+
+          <div class="device-frame">
+            <span class="device-frame__corner device-frame__corner--top-start"></span>
+            <span class="device-frame__corner device-frame__corner--top-end"></span>
+            <span class="device-frame__corner device-frame__corner--bottom-start"></span>
+            <span class="device-frame__corner device-frame__corner--bottom-end"></span>
+
+            <div class="device-frame__screen chat" data-ref="chat">
+              <div class="chat__header" aria-hidden="true">
+                <span class="chat__avatar"><img src="assets/img/logo-simbolo.svg" alt="" width="24" height="24"></span>
+                <div>
+                  <p class="chat__name">Arara</p>
+                  <p class="chat__status" data-ref="status">online</p>
+                </div>
+                <div class="chat__actions">
+                  <svg class="chat__icon" viewBox="0 0 24 24"><use href="#icon-video"/></svg>
+                  <svg class="chat__icon chat__icon--phone" viewBox="0 0 24 24"><use href="#icon-phone"/></svg>
+                  <svg class="chat__icon chat__icon--more" viewBox="0 0 24 24"><use href="#icon-more"/></svg>
+                </div>
+              </div>
+
+              <!-- data-at: pedido e fração dele em que a mensagem entra (1.62 é o segundo pedido, a 62%) -->
+              <ol class="chat__thread" aria-label="Conversa de exemplo no WhatsApp">
+                  <!-- Conversa que já estava na tela -->
+                  <li class="chat-message chat-message--notice is-visible">
+                    <div class="chat-message__row">
+                      <p class="chat-message__bubble">Gestão pede a sua autorização</p>
+                    </div>
+                  </li>
+                  <li class="chat-message is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        As vendas do Sul caíram 9%. Posso mostrar o que mudou?
+                        <time class="chat-message__time">07:50</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Comparei com os últimos 12&nbsp;meses.
+                        <time class="chat-message__time">07:50</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--sent chat-message--tail is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Pode.
+                        <time class="chat-message__time">07:52 <svg class="chat-message__read" viewBox="0 0 18 12" aria-hidden="true"><use href="#icon-read"/></svg></time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail chat-message--strong is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Feito. Duas lojas pararam de pedir.
+                        <time class="chat-message__time">07:52</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--notice is-visible">
+                    <div class="chat-message__row">
+                      <p class="chat-message__bubble">Equipe pede a sua autorização</p>
+                    </div>
+                  </li>
+                  <li class="chat-message is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        O João falta amanhã. Posso passar a rota dele para o Caio?
+                        <time class="chat-message__time">08:15</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        O Caio está com a manhã livre.
+                        <time class="chat-message__time">08:15</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--sent chat-message--tail is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Pode.
+                        <time class="chat-message__time">08:16 <svg class="chat-message__read" viewBox="0 0 18 12" aria-hidden="true"><use href="#icon-read"/></svg></time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail chat-message--strong is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Feito. O Caio confirmou, sem hora extra.
+                        <time class="chat-message__time">08:16</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--notice is-visible">
+                    <div class="chat-message__row">
+                      <p class="chat-message__bubble">Entregas pede a sua autorização</p>
+                    </div>
+                  </li>
+                  <li class="chat-message is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Três entregas vão para o mesmo bairro. Posso juntar num caminhão?
+                        <time class="chat-message__time">08:40</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Cabe tudo, e sai até as 16h.
+                        <time class="chat-message__time">08:40</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--sent chat-message--tail is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Pode.
+                        <time class="chat-message__time">08:41 <svg class="chat-message__read" viewBox="0 0 18 12" aria-hidden="true"><use href="#icon-read"/></svg></time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail chat-message--strong is-visible">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Feito. Um caminhão só, com as três entregas.
+                        <time class="chat-message__time">08:41</time>
+                      </div>
+                    </div>
+                  </li>
+
+                  <!-- Vendas -->
+                  <li class="chat-message chat-message--notice" data-at="0.00">
+                    <div class="chat-message__row">
+                      <p class="chat-message__bubble">Vendas pede a sua autorização</p>
+                    </div>
+                  </li>
+                  <li class="chat-message" data-at="0.05">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        A Rede Sol não compra há 40&nbsp;dias. Posso ligar com uma oferta?
+                        <time class="chat-message__time">09:12</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail" data-at="0.17">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Ela comprava toda semana.
+                        <time class="chat-message__time">09:12</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message" data-at="0.27" aria-hidden="true">
+                    <div class="chat-message__row">
+                      <div class="chat-message__replies">
+                        <span class="chat-message__reply" data-press-at="0.40">Pode</span>
+                        <span class="chat-message__reply">Não</span>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--sent chat-message--tail" data-at="0.47">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Pode.
+                        <time class="chat-message__time">09:16 <svg class="chat-message__read" viewBox="0 0 18 12" aria-hidden="true"><use href="#icon-read"/></svg></time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail chat-message--strong" data-at="0.62">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        <span class="chat-card">
+                          <svg class="chat-card__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-call"/></svg>
+                          Ligação para a Rede Sol
+                        </span>
+                        Feito. Ela pediu 30 caixas.
+                        <time class="chat-message__time">09:16</time>
+                      </div>
+                    </div>
+                  </li>
+
+                  <!-- Atendimento -->
+                  <li class="chat-message chat-message--notice" data-at="1.00">
+                    <div class="chat-message__row">
+                      <p class="chat-message__bubble">Atendimento pede a sua autorização</p>
+                    </div>
+                  </li>
+                  <li class="chat-message" data-at="1.05">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        18 clientes perguntaram da entrega. Posso responder agora?
+                        <time class="chat-message__time">10:40</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail" data-at="1.17">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        <span class="chat-card chat-card--quote">
+                          <span class="chat-card__author">Cliente</span>
+                          “Cadê a minha entrega?”
+                        </span>
+                        Já achei o prazo de cada um.
+                        <time class="chat-message__time">10:40</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message" data-at="1.27" aria-hidden="true">
+                    <div class="chat-message__row">
+                      <div class="chat-message__replies">
+                        <span class="chat-message__reply" data-press-at="1.40">Pode</span>
+                        <span class="chat-message__reply">Não</span>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--sent chat-message--tail" data-at="1.47">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Pode.
+                        <time class="chat-message__time">10:41 <svg class="chat-message__read" viewBox="0 0 18 12" aria-hidden="true"><use href="#icon-read"/></svg></time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail chat-message--strong" data-at="1.62">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Feito. Os 18 já têm resposta.
+                        <time class="chat-message__time">10:41</time>
+                      </div>
+                    </div>
+                  </li>
+
+                  <!-- Compras -->
+                  <li class="chat-message chat-message--notice" data-at="2.00">
+                    <div class="chat-message__row">
+                      <p class="chat-message__bubble">Compras pede a sua autorização</p>
+                    </div>
+                  </li>
+                  <li class="chat-message" data-at="2.05">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        O papelão acaba na sexta. Posso comprar do mais barato?
+                        <time class="chat-message__time">14:05</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail" data-at="2.17">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        <span class="chat-card">
+                          <svg class="chat-card__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-document"/></svg>
+                          Três cotações
+                        </span>
+                        Cotei com três fornecedores.
+                        <time class="chat-message__time">14:05</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message" data-at="2.27" aria-hidden="true">
+                    <div class="chat-message__row">
+                      <div class="chat-message__replies">
+                        <span class="chat-message__reply" data-press-at="2.40">Pode</span>
+                        <span class="chat-message__reply">Não</span>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--sent chat-message--tail" data-at="2.47">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Pode.
+                        <time class="chat-message__time">14:09 <svg class="chat-message__read" viewBox="0 0 18 12" aria-hidden="true"><use href="#icon-read"/></svg></time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail chat-message--strong" data-at="2.62">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Feito. A entrega chega na quinta.
+                        <time class="chat-message__time">14:09</time>
+                      </div>
+                    </div>
+                  </li>
+
+                  <!-- Financeiro -->
+                  <li class="chat-message chat-message--notice" data-at="3.00">
+                    <div class="chat-message__row">
+                      <p class="chat-message__bubble">Financeiro pede a sua autorização</p>
+                    </div>
+                  </li>
+                  <li class="chat-message" data-at="3.05">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        O Moinho cobrou R$&nbsp;2.300 a mais na nota. Posso pedir a correção?
+                        <time class="chat-message__time">16:20</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail" data-at="3.17">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        <span class="chat-card chat-card--invoice">
+                          <span class="chat-card__row">Pedido <span class="chat-card__value">R$&nbsp;18.200</span></span>
+                          <span class="chat-card__row">Nota do Moinho <span class="chat-card__value">R$&nbsp;20.500</span></span>
+                          <span class="chat-card__row chat-card__row--total">A mais <span class="chat-card__value">R$&nbsp;2.300</span></span>
+                        </span>
+                        <time class="chat-message__time">16:20</time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message" data-at="3.27" aria-hidden="true">
+                    <div class="chat-message__row">
+                      <div class="chat-message__replies">
+                        <span class="chat-message__reply" data-press-at="3.40">Pode</span>
+                        <span class="chat-message__reply">Não</span>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--sent chat-message--tail" data-at="3.47">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Pode.
+                        <time class="chat-message__time">16:21 <svg class="chat-message__read" viewBox="0 0 18 12" aria-hidden="true"><use href="#icon-read"/></svg></time>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="chat-message chat-message--tail chat-message--strong" data-at="3.62">
+                    <div class="chat-message__row">
+                      <div class="chat-message__bubble">
+                        Feito. O Moinho já recebeu o pedido de correção.
+                        <time class="chat-message__time">16:21</time>
+                      </div>
+                    </div>
+                  </li>
+              </ol>
+
+              <div class="chat__composer" aria-hidden="true">
+                <svg class="chat__icon" viewBox="0 0 24 24"><use href="#icon-plus"/></svg>
+                <span class="chat__input"><svg class="chat__icon chat__icon--sticker" viewBox="0 0 24 24"><use href="#icon-sticker"/></svg></span>
+                <svg class="chat__icon" viewBox="0 0 24 24"><use href="#icon-camera"/></svg>
+                <span class="chat__mic"><svg class="chat__icon chat__icon--mic" viewBox="0 0 24 24"><use href="#icon-mic"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Os 14 dias -->
+    <section class="timeline section scroll-scene guides" id="como-funciona" data-scene="timeline" data-theme="deep">
+      <div class="timeline__stage scroll-scene__stage">
+        <div class="timeline__content container">
+          <h2 class="timeline__title">Em 14&nbsp;dias, o primeiro agente de IA está trabalhando.</h2>
+          <p class="timeline__day" data-ref="day" aria-hidden="true">1</p>
+          <div class="timeline__phases">
+            <div class="phase" data-ref="phase">
+              <p class="phase__days">Dias 1 a 5</p>
+              <h3 class="phase__name">Diagnóstico</h3>
+              <p class="phase__text">Com os acessos liberados, medimos as horas do processo e entregamos a conta.</p>
+              <button class="phase__link text-link" type="button" data-opens="exemplo">Ver um exemplo da conta <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="phase" data-ref="phase">
+              <p class="phase__days">Dias 6 a 12</p>
+              <h3 class="phase__name">Só lendo</h3>
+              <p class="phase__text">O agente sugere, mas não age. O seu time confere cada resposta.</p>
+            </div>
+            <div class="phase" data-ref="phase">
+              <p class="phase__days">Dias 13 e 14</p>
+              <h3 class="phase__name">Trabalhando</h3>
+              <p class="phase__text">Com o seu aceite, ele assume a tarefa dentro do seu sistema.</p>
+            </div>
+          </div>
+        </div>
+        <ol class="calendar" data-calendar aria-hidden="true">
+          <li class="calendar__day" data-ref="column"><span class="calendar__number">1</span></li>
+          <li class="calendar__day" data-ref="column"><span class="calendar__number">2</span></li>
+          <li class="calendar__day" data-ref="column"><span class="calendar__number">3</span></li>
+          <li class="calendar__day" data-ref="column"><span class="calendar__number">4</span></li>
+          <li class="calendar__day" data-ref="column"><span class="calendar__number">5</span></li>
+          <li class="calendar__day calendar__day--reading" data-ref="column"><span class="calendar__number">6</span></li>
+          <li class="calendar__day calendar__day--reading" data-ref="column"><span class="calendar__number">7</span></li>
+          <li class="calendar__day calendar__day--reading" data-ref="column"><span class="calendar__number">8</span></li>
+          <li class="calendar__day calendar__day--reading" data-ref="column"><span class="calendar__number">9</span></li>
+          <li class="calendar__day calendar__day--reading" data-ref="column"><span class="calendar__number">10</span></li>
+          <li class="calendar__day calendar__day--reading" data-ref="column"><span class="calendar__number">11</span></li>
+          <li class="calendar__day calendar__day--reading" data-ref="column"><span class="calendar__number">12</span></li>
+          <li class="calendar__day calendar__day--working" data-ref="column"><span class="calendar__number">13</span></li>
+          <li class="calendar__day calendar__day--working" data-ref="column"><span class="calendar__number">14</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 · 90 dias -->
+    <section class="guarantee section scroll-scene" id="garantia" data-scene="guarantee" data-theme="teal" data-anchor-offset="1.6">
+      <div class="guarantee__stage scroll-scene__stage guides guides--sides" data-ref="stage">
+        <div class="guarantee__content container">
+          <p class="guarantee__number" data-ref="content" aria-hidden="true"><span data-ref="number">90</span></p>
+          <div class="guarantee__text" data-ref="content">
+            <h2 class="guarantee__title">A mensalidade só começa com o agente trabalhando. E só continua se, em 90&nbsp;dias, ele já se pagar todo mês.</h2>
+            <p class="guarantee__lead">Se a conta não mostrar que 70% do ganho fica com você, já paga a mensalidade, os R$&nbsp;10&nbsp;mil voltam. Tudo isso vai no contrato.</p>
+          </div>
+          <dl class="terms" data-ref="content">
+            <div class="terms__item">
+              <dt class="terms__label">Conversa</dt>
+              <dd class="terms__value">Sem custo</dd>
+              <dd class="terms__detail">30&nbsp;min com Micael Marques, fundador.</dd>
+            </div>
+            <div class="terms__item">
+              <dt class="terms__label">Diagnóstico</dt>
+              <dd class="terms__value">R$&nbsp;10&nbsp;mil</dd>
+              <dd class="terms__detail">Descontados da primeira mensalidade se você seguir.</dd>
+            </div>
+            <div class="terms__item">
+              <dt class="terms__label">Operação</dt>
+              <dd class="terms__value">A partir de R$&nbsp;20&nbsp;mil/mês</dd>
+              <dd class="terms__detail">Implantação incluída. A conta de IA e o uso do WhatsApp ficam à parte.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Agenda -->
+    <section class="booking section guides" id="agendar" data-theme="dark" data-booking>
+      <div class="booking__content columns container">
+        <div class="booking__aside">
+          <h2 class="booking__title">Comece por uma&nbsp;vaga. <span class="booking__subtitle">Depois, a empresa toda.</span></h2>
+          <div class="booking__host">
+            <span class="cross"></span>
+            <span class="cross cross--end"></span>
+            <img class="booking__photo" src="assets/img/micael-marques.webp" alt="" width="72" height="72">
+            <div>
+              <p class="booking__name">Micael Marques, fundador</p>
+              <p class="booking__bio">Já ajudei empresas a perder menos cliente, responder mais rápido e organizar a operação. Em 30&nbsp;minutos, você vê meus 9&nbsp;agentes trabalhando e sai sabendo se a conta fecha num processo seu.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking__form">
+          <span class="booking__counter" data-ref="counter">1 de 5</span>
+
+          <div data-step="1">
+            <p class="booking__question" data-ref="question" tabindex="-1">Quem você ia contratar?</p>
+            <div class="choices">
+              <button class="choices__item" type="button" aria-pressed="false" data-next="2">
+                Vendedor
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="2">
+                Comprador
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="2">
+                Atendente
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="2">
+                Logística
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="2">
+                Financeiro
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="2">
+                RH
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="2">
+                Analista
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="2">
+                Outra vaga
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div data-step="2" hidden>
+            <p class="booking__question" data-ref="question" tabindex="-1">Quantas vagas?</p>
+            <div class="choices">
+              <button class="choices__item" type="button" aria-pressed="false" data-next="3">
+                Até 5 vagas
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="3">
+                De 6 a 11 vagas
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="3">
+                De 12 a 20 vagas
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="3">
+                Mais de 20 vagas
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div data-step="3" hidden>
+            <p class="booking__question" data-ref="question" tabindex="-1">Se der retorno, quanto você investiria por mês?</p>
+            <p class="booking__hint">Começa em R$&nbsp;20&nbsp;mil, com a implantação incluída. Antes vem o diagnóstico, de R$&nbsp;10&nbsp;mil, descontados da primeira mensalidade.</p>
+            <div class="choices">
+              <button class="choices__item" type="button" aria-pressed="false" data-next="no-budget">
+                Até R$&nbsp;10&nbsp;mil
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="4">
+                De R$&nbsp;10&nbsp;mil a R$&nbsp;20&nbsp;mil
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="4">
+                De R$&nbsp;20&nbsp;mil a R$&nbsp;50&nbsp;mil
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="4">
+                Acima de R$&nbsp;50&nbsp;mil
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div data-step="4" hidden>
+            <p class="booking__question" data-ref="question" tabindex="-1">Quem decide?</p>
+            <div class="choices">
+              <button class="choices__item" type="button" aria-pressed="false" data-next="5">
+                Eu decido
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="5">
+                Levo a proposta a quem decide
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+              <button class="choices__item" type="button" aria-pressed="false" data-next="researching">
+                Só estou pesquisando
+                <span class="choices__mark" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div data-step="5" hidden>
+            <p class="booking__question" data-ref="question" tabindex="-1">Para onde vai o convite?</p>
+            <form class="booking__contact" data-ref="contact" novalidate>
+              <label class="field">
+                <span class="field__label">Nome</span>
+                <input class="field__input" name="nome" type="text" autocomplete="name" required>
+              </label>
+              <label class="field">
+                <span class="field__label">Empresa</span>
+                <input class="field__input" name="empresa" type="text" autocomplete="organization" required>
+              </label>
+              <label class="field">
+                <span class="field__label">E-mail profissional</span>
+                <input class="field__input" name="email" type="email" autocomplete="email" required>
+              </label>
+              <label class="field">
+                <span class="field__label">WhatsApp</span>
+                <input class="field__input" name="whatsapp" type="tel" autocomplete="tel-national" placeholder="(11) 99999-9999" required>
+              </label>
+              <p class="booking__message" data-ref="message" role="status"></p>
+              <button class="button button--lg" type="submit">Ver horários <span aria-hidden="true">→</span></button>
+              <p class="booking__legal">
+                Usamos seus dados para marcar esta conversa.
+                <a class="booking__legal-link" href="https://ararahq.com/politica-privacidade" target="_blank" rel="noopener">Privacidade</a>
+              </p>
+            </form>
+          </div>
+
+          <!-- Saídas para quem ainda não vai agendar -->
+          <div data-step="no-budget" hidden>
+            <p class="booking__question" data-ref="question" tabindex="-1">A operação começa em R$&nbsp;20&nbsp;mil por mês</p>
+            <p class="booking__hint">Se hoje não cabe, veja como calculamos o retorno.</p>
+            <button class="button button--lg" type="button" data-opens="exemplo">Ver exemplo de diagnóstico <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div data-step="researching" hidden>
+            <p class="booking__question" data-ref="question" tabindex="-1">Leve um exemplo para sua equipe</p>
+            <p class="booking__hint">É a conta que fazemos no diagnóstico. Quando quiser agendar, é só voltar.</p>
+            <button class="button button--lg" type="button" data-opens="exemplo">Ver exemplo de diagnóstico <span aria-hidden="true">→</span></button>
+          </div>
+
+          <button class="booking__back text-link" type="button" data-ref="back" hidden><span aria-hidden="true">←</span> Voltar</button>
+          <p class="booking__assurance">99,5% de disponibilidade em contrato. Seus dados não treinam IA de terceiros. Contrato e nota fiscal no CNPJ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Perguntas -->
+    <section class="faq section guides" id="perguntas" data-theme="paper">
+      <div class="faq__content container">
+        <div class="faq__intro">
+          <h2 class="faq__title">Antes de&nbsp;agendar.</h2>
+          <div>
+            <p class="faq__more">Ficou outra dúvida? Pergunte ao Micael, ao vivo.</p>
+            <a class="button" href="#agendar">Quero ver funcionando <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="faq__list accordion">
+          <details class="accordion__item" name="perguntas" open>
+            <summary class="accordion__trigger">Quanto custa? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <p class="accordion__answer">A conversa é gratuita. O diagnóstico custa R$&nbsp;10&nbsp;mil, descontados da primeira mensalidade se você seguir. A operação começa em R$&nbsp;20&nbsp;mil por mês, com a implantação incluída. A conta de IA da sua empresa e o uso do WhatsApp ficam à parte. Se parar no diagnóstico, o plano é seu.</p>
+          </details>
+          <details class="accordion__item" name="perguntas">
+            <summary class="accordion__trigger">E se não der resultado? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <p class="accordion__answer">Se a conta do diagnóstico, conferida pelo seu financeiro, não mostrar que 70% do ganho fica com a sua empresa depois da mensalidade, devolvemos os R$&nbsp;10&nbsp;mil. A mensalidade só começa com o agente trabalhando e o seu aceite. Se em 90&nbsp;dias o ganho médio mensal não passar dela, paramos de cobrar e ajustamos por 60&nbsp;dias. Se ainda não passar, você sai sem multa. Ganho é dinheiro que deixa de sair do caixa: terceirização, hora extra e vaga que você não precisa abrir.</p>
+          </details>
+          <details class="accordion__item" name="perguntas">
+            <summary class="accordion__trigger">Serve para qualquer área? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <p class="accordion__answer">Serve onde há conversa, conferência, planejamento ou análise: vendas, atendimento, compras, entregas, financeiro, equipe e gestão. O trabalho feito com as mãos, como carregar o caminhão, continua com a sua equipe.</p>
+          </details>
+          <details class="accordion__item" name="perguntas">
+            <summary class="accordion__trigger">E se o agente errar? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <p class="accordion__answer">Antes de agir, ele passa uma semana só lendo, e o seu responsável confere cada resposta. Depois, o que passa do seu limite vai para uma pessoa, cada ação fica registrada e você pausa o agente quando quiser.</p>
+          </details>
+          <details class="accordion__item" name="perguntas">
+            <summary class="accordion__trigger">O que acontece com a minha equipe? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <p class="accordion__answer">Ninguém precisa sair para o agente entrar. Você decide se as horas devolvidas cobrem a jornada nova ou viram crescimento.</p>
+          </details>
+          <details class="accordion__item" name="perguntas">
+            <summary class="accordion__trigger">Precisamos de uma equipe técnica? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <p class="accordion__answer">Não para construir. Você precisa de um responsável pelo processo e de alguém da TI para liberar os acessos.</p>
+          </details>
+          <details class="accordion__item" name="perguntas">
+            <summary class="accordion__trigger">A Arara usa os próprios agentes? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <p class="accordion__answer">Usa. São 9 agentes trabalhando aqui dentro hoje, da análise de custos às redes sociais. É essa tela que o Micael abre na conversa.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Chamada final -->
+    <section class="closing section guides" data-theme="dark" data-closing aria-labelledby="chamada-final">
+      <canvas class="closing__field" data-closing-field aria-hidden="true"></canvas>
+      <div class="closing__content">
+        <h2 class="closing__title" id="chamada-final" data-ref="title" aria-label="A próxima vaga que você ia abrir pode ficar com a Arara.">
+          <span class="closing__line" data-ref="line" aria-hidden="true">A próxima vaga que você ia abrir</span>
+          <span class="closing__line closing__line--accent" data-ref="line" aria-hidden="true">pode ficar com a&nbsp;Arara.</span>
+          <span class="closing__cursor" data-ref="cursor" aria-hidden="true"></span>
+        </h2>
+        <!-- data-reveal-at: em que ponto da digitação do título o bloco entra -->
+        <p class="closing__text reveal" data-reveal-at="0.5">Em 30&nbsp;minutos com o Micael, você vê os 9&nbsp;agentes trabalhando e sai sabendo se a conta fecha num processo seu.</p>
+        <div class="closing__actions reveal" data-reveal-at="0.78">
+          <a class="button button--lg" href="#agendar">Fazer a conta das vagas <span aria-hidden="true">→</span></a>
+          <button class="button button--lg button--secondary" type="button" data-opens="exemplo">Ver um exemplo da conta</button>
+        </div>
+        <p class="closing__note reveal" data-reveal-at="1">Sem custo. Não se pagou em 90&nbsp;dias, paramos de cobrar.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section guides" data-theme="dark">
+    <div class="site-footer__grid container">
+      <div class="site-footer__brand">
+        <img src="assets/img/logo.svg" alt="AraraHQ" width="115" height="26">
+        <p class="site-footer__tagline">Inteligência dentro da sua operação, para reduzir custo e aumentar margem.</p>
+        <a class="site-footer__cta text-link" href="#agendar">Ver os agentes ao vivo com o Micael <span aria-hidden="true">→</span></a>
+      </div>
+      <nav aria-label="Nesta página">
+        <h2 class="site-footer__heading">Nesta página</h2>
+        <ul>
+          <li><a class="site-footer__link" href="#custo">A conta</a></li>
+          <li><a class="site-footer__link" href="#como-funciona">Os 14 dias</a></li>
+          <li><a class="site-footer__link" href="#garantia">A garantia</a></li>
+          <li><a class="site-footer__link" href="#perguntas">Perguntas</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Arara">
+        <h2 class="site-footer__heading">Arara</h2>
+        <ul>
+          <li><a class="site-footer__link" href="https://ararahq.com/" target="_blank" rel="noopener">Site da Arara</a></li>
+          <li><a class="site-footer__link" href="https://ararahq.com/seguranca" target="_blank" rel="noopener">Segurança</a></li>
+          <li><a class="site-footer__link" href="https://ararahq.com/sla" target="_blank" rel="noopener">SLA</a></li>
+          <li><a class="site-footer__link" href="https://www.linkedin.com/in/micael-marques" target="_blank" rel="noopener">Micael no LinkedIn</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2 class="site-footer__heading">Legal</h2>
+        <ul>
+          <li><a class="site-footer__link" href="https://ararahq.com/termos-uso" target="_blank" rel="noopener">Termos de uso</a></li>
+          <li><a class="site-footer__link" href="https://ararahq.com/politica-privacidade" target="_blank" rel="noopener">Privacidade</a></li>
+          <li><a class="site-footer__link" href="https://ararahq.com/lgpd" target="_blank" rel="noopener">LGPD</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>AraraHQ Tecnologia da Informação LTDA · CNPJ 65.945.394/0001-04 · Ourinhos (SP)</p>
+      <a class="site-footer__top" href="#topo">↑ Voltar ao topo</a>
+    </div>
+    <canvas class="site-footer__wordmark" data-wordmark aria-hidden="true"></canvas>
+  </footer>
+
+  <!-- Exemplo de diagnóstico, aberto pelos botões com data-opens="exemplo" -->
+  <dialog class="report" id="exemplo" data-dialog data-theme="paper" aria-labelledby="exemplo-titulo">
+    <div class="report__sheet">
+      <div class="report__bar">
+        <span>Dados simulados</span>
+        <button class="report__close" type="button" data-close aria-label="Fechar o exemplo">✕</button>
+      </div>
+      <p class="report__eyebrow">Diagnóstico, resumo executivo</p>
+      <h2 class="report__title" id="exemplo-titulo">Lançamento de pedidos</h2>
+      <p>30.000 pedidos por mês × 6 minutos por pedido = <strong class="report__strong">3.000&nbsp;horas de trabalho.</strong></p>
+      <div class="report__meter" aria-hidden="true"></div>
+      <div class="report__split">
+        <div>
+          <h3 class="report__heading">Agente · 80% <span>2.400&nbsp;h</span></h3>
+          <p class="report__share">O agente lê os pedidos do e-mail, confere preço e estoque no ERP e registra os pedidos regulares.</p>
+        </div>
+        <div>
+          <h3 class="report__heading">Equipe · 20% <span>600&nbsp;h</span></h3>
+          <p class="report__share">O supervisor aprova descontos fora da tabela e decide como atender pedidos sem estoque.</p>
+        </div>
+      </div>
+      <h3 class="report__heading">Projeção mensal de caixa</h3>
+      <dl>
+        <div class="report__row">
+          <dt>Terceirização evitada <small>(1.600&nbsp;h × R$&nbsp;50)</small></dt>
+          <dd class="report__amount">R$&nbsp;80.000</dd>
+        </div>
+        <div class="report__row">
+          <dt>Mensalidade da Arara</dt>
+          <dd class="report__amount">− R$&nbsp;20.000</dd>
+        </div>
+        <div class="report__row report__row--total">
+          <dt>Saldo por mês, com a implantação incluída</dt>
+          <dd class="report__amount">R$&nbsp;60.000</dd>
+        </div>
+      </dl>
+      <p>As outras 800&nbsp;horas ficam livres para a equipe interna e não entram na economia projetada.</p>
+      <p><strong class="report__strong">Antes de avançar,</strong> confirme se o fornecedor aceita reduzir as horas contratadas. Teste a leitura dos pedidos sem gravá-los no ERP.</p>
+      <p class="report__closing"><strong class="report__strong">Em cinco dias, você recebe o plano completo.</strong> O estudo fica com a sua empresa mesmo se você parar por aqui. Os R$&nbsp;10&nbsp;mil do diagnóstico viram crédito integral na primeira mensalidade.</p>
+    </div>
+  </dialog>
+</body>
+</html>
