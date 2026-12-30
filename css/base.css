@@ -13,6 +13,8 @@
 }
 
 html {
+  /* barra de rolagem presente desde o começo: a largura não muda quando o conteúdo chega */
+  overflow-y: scroll;
   background: var(--color-bg);
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
@@ -34,6 +36,7 @@ svg {
 h1,
 h2,
 h3 {
+  overflow-wrap: break-word;
   font-size: inherit;
   font-weight: 600;
 }
@@ -44,8 +47,25 @@ a {
 }
 
 a,
-button {
+button,
+summary {
   touch-action: manipulation;
+}
+
+/* são controles, não texto: segurar o dedo não seleciona */
+button,
+summary {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* o realce do navegador está desligado, então todo toque responde aqui */
+:where(a, button, summary) {
+  transition: opacity var(--press-time);
+}
+
+:where(a, button, summary):active {
+  opacity: 0.65;
 }
 
 button {
@@ -126,11 +146,13 @@ b {
   }
 }
 
+/* sem deslocamento, mas cor e opacidade ainda mostram que algo mudou */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
-    transition: none !important;
+    transition: 0.15s !important;
+    transition-property: opacity, color, background-color, border-color !important;
   }
 }

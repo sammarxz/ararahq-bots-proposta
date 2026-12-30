@@ -7,6 +7,7 @@
 
 :root,
 [data-theme] {
+  color-scheme: dark;
   --surface: var(--color-bg);
   --text: var(--color-text);
   --text-muted: var(--color-text-muted);
@@ -35,6 +36,7 @@
 
 /* Claro */
 [data-theme="paper"] {
+  color-scheme: light;
   --surface: var(--color-paper);
   --text: var(--color-ink);
   --text-muted: var(--color-ink-muted);

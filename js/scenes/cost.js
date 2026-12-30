@@ -36,8 +36,10 @@ function signLayout({ width, height, container, isMobile }) {
 
 function formatCost(value) {
   const isMillions = value >= 999500;
+  const isHundreds = !isMillions && value >= 99500;
   return {
     isMillions,
+    isHundreds,
     number: isMillions ? (value / 1e6).toFixed(1).replace('.', ',') : String(Math.round(value / 1000)),
     unit: isMillions ? 'milhões' : 'mil',
   };
@@ -109,6 +111,7 @@ export function createCostScene(root, { isStatic }) {
     setText(number, cost.number);
     setText(unit, cost.unit);
     value.classList.toggle('is-millions', cost.isMillions);
+    value.classList.toggle('is-hundreds', cost.isHundreds);
   }
 
   /** No computador os fios formam um triângulo; no celular, um Y, para não cruzarem. */

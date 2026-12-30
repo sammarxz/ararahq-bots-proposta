@@ -12,10 +12,53 @@
   background: var(--surface);
   color: var(--text);
   overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 0.18s,
+    transform 0.18s var(--ease-soft),
+    overlay 0.18s allow-discrete,
+    display 0.18s allow-discrete;
+}
+
+/* entra um pouco mais devagar do que sai */
+.report[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.26s;
+}
+
+@starting-style {
+  .report[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
 }
 
 .report::backdrop {
   background: rgba(5, 10, 11, 0.78);
+  opacity: 0;
+  transition:
+    opacity 0.18s,
+    overlay 0.18s allow-discrete,
+    display 0.18s allow-discrete;
+}
+
+.report[open]::backdrop {
+  opacity: 1;
+  transition-duration: 0.26s;
+}
+
+@starting-style {
+  .report[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report {
+    transform: none;
+  }
 }
 
 .report__sheet {
@@ -104,6 +147,7 @@
 }
 
 .report__amount {
+  flex: none;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

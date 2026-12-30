@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .device-frame {
-  --band: clamp(44px, 9.4vh, 88px);
+  --band: clamp(44px, 9.4svh, 88px);
   position: absolute;
   inset: var(--nav-height) calc(-1 * var(--guide-edge)) 0 50%;
   display: grid;

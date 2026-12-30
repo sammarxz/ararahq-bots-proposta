@@ -29,8 +29,10 @@
   display: none;
 }
 
-.accordion__trigger:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .accordion__trigger:hover {
+    color: var(--accent);
+  }
 }
 
 /* sinal de mais que vira menos */
@@ -49,7 +51,7 @@
   left: 0;
   right: 0;
   border-top: 2px solid currentColor;
-  transition: transform 0.3s;
+  transition: transform 0.28s var(--ease-soft);
 }
 
 .accordion__icon::after {
@@ -72,8 +74,8 @@
     height: 0;
     overflow: clip;
     transition:
-      height 0.4s var(--ease-soft),
-      content-visibility 0.4s allow-discrete;
+      height 0.28s var(--ease-soft),
+      content-visibility 0.28s allow-discrete;
   }
 
   .accordion__item[open]::details-content {

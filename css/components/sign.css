@@ -5,6 +5,26 @@
    ========================================================================== */
 
 .sign {
+  /* tela cheia, até o script assumir */
+  --sign-radius: 0px;
+  --sign-depth: 0px;
+  --sign-inset: 7px;
+  --sign-stroke: 3px;
+  --sign-hole: 25px;
+  --sign-hole-size: 13px;
+  --sign-hole-opacity: 1;
+
+  /* A mesma conta de fitLettering(), em scenes/hero/sign.js, para as letras já
+     nascerem no tamanho certo: --fit é a largura do bloco, --stack a altura
+     dele (sem os espaços) em frações dessa largura. */
+  --free: calc(max(100svh, 560px) - var(--nav-height) - 110px);
+  --stack: 0.3103;
+  --fit: min(var(--container), calc(var(--free) / 0.3863));
+  --sign-gap: clamp(
+    calc(var(--fit) * 0.038),
+    calc((var(--free) * 0.9 - var(--fit) * var(--stack)) / 2),
+    calc(var(--fit) * 0.058)
+  );
   position: absolute;
   top: 0;
   left: 0;
@@ -52,6 +72,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
+  transform: translate(-50%, -50%) translateY(-12px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -60,6 +81,7 @@
   visibility: hidden;
 }
 
+.is-sign-font-ready .sign__lettering,
 .sign.is-ready .sign__lettering {
   visibility: inherit;
 }
@@ -67,6 +89,36 @@
 .sign__line {
   display: block;
   width: max-content;
+  font-size: calc(var(--fit) * var(--size));
+}
+
+/* 1 dividido pela largura da linha com a fonte em 1px */
+.sign__line:nth-child(1) {
+  --size: 0.198;
+}
+
+.sign__line:nth-child(2) {
+  --size: 0.1145;
+}
+
+.sign__line:nth-child(3) {
+  --size: 0.1067;
+}
+
+.sign__line:nth-child(4) {
+  --size: 0.2611;
+}
+
+.sign__line:nth-child(5) {
+  --size: 0.2342;
+}
+
+.sign__line:nth-child(6) {
+  --size: 0.2268;
+}
+
+.sign__line:nth-child(7) {
+  --size: 0.2315;
 }
 
 .sign__line + .sign__line {
@@ -79,6 +131,26 @@
 }
 
 @media (max-width: 800px) {
+  .sign {
+    --sign-inset: 5px;
+    --sign-stroke: 2px;
+    --sign-hole: 18px;
+    --sign-hole-size: 8px;
+    --sign-hole-opacity: 0;
+    --free: calc(max(100svh, 560px) - var(--nav-height) - 150px);
+    --stack: 0.8521;
+    --fit: min(var(--container), calc(var(--free) / 1.0241));
+    --sign-gap: clamp(
+      calc(var(--fit) * 0.043),
+      calc((var(--free) * 0.8 - var(--fit) * var(--stack)) / 4),
+      calc(var(--fit) * 0.1)
+    );
+  }
+
+  .sign__lettering {
+    transform: translate(-50%, -50%);
+  }
+
   .sign__line--wide {
     display: none;
   }

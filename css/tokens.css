@@ -32,13 +32,13 @@
   --color-error: #ff9d8a;
 
   /* Tipografia */
-  --font-sans: "Geist", system-ui, sans-serif;
+  --font-sans: "Geist", "Geist Fallback", system-ui, sans-serif;
   --font-sign: "Barlow Condensed", Impact, sans-serif;
 
   /* Grid da página.
      --vw recebe a largura real do viewport via JS (sem a barra de rolagem). */
   --vw: 100vw;
-  --page-margin: clamp(20px, 6vw, 120px);
+  --page-margin: max(clamp(20px, 6vw, 120px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --container: min(1280px, calc(var(--vw) - 2 * var(--page-margin)));
   --guide-x: max(10px, calc((var(--vw) - var(--container)) / 2 - 28px));
   --guide-edge: calc((var(--vw) - var(--container)) / 2 - var(--guide-x));
@@ -46,10 +46,44 @@
 
   /* Distâncias que se repetem entre seções */
   --column-gap: 56px;
-  --stage-pad: clamp(40px, 7vh, 72px);
+  --stage-pad: clamp(40px, 7svh, 72px);
 
   /* Curvas */
   --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Resposta ao toque */
+  --press-time: 0.16s;
+}
+
+/* Arial com as medidas da Geist: a troca da fonte não desloca o texto */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  font-weight: 400;
+  size-adjust: 101.9%;
+  ascent-override: 98.6%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  font-weight: 500;
+  size-adjust: 104.3%;
+  ascent-override: 96.4%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial Bold");
+  font-weight: 600;
+  size-adjust: 100.1%;
+  ascent-override: 100.4%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
 }
 
 @media (max-width: 800px) {

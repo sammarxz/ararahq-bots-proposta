@@ -6,7 +6,7 @@
 
 .closing {
   --field-mask: radial-gradient(ellipse 46% 52% at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.25) 45%, #000 100%);
-  min-height: 86vh;
+  min-height: 86svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +98,7 @@
       transparent calc(100% - 122px),
       #000 calc(100% - 50px)
     );
-    min-height: 88vh;
+    min-height: 88svh;
     padding: 150px var(--page-margin) 130px;
   }
 

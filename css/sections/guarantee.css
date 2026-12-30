@@ -23,12 +23,12 @@
   display: grid;
   grid-template: 1fr auto / 1.18fr 1fr;
   column-gap: 48px;
-  padding-top: calc(var(--nav-height) + clamp(30px, 7vh, 76px));
+  padding-top: calc(var(--nav-height) + clamp(30px, 7svh, 76px));
 }
 
 .guarantee__number {
   margin-left: -0.05em;
-  font-size: min(calc(var(--container) * 0.43), 60vh);
+  font-size: min(calc(var(--container) * 0.43), 60svh);
   font-weight: 500;
   line-height: 0.8;
   letter-spacing: -0.07em;
@@ -37,7 +37,7 @@
 }
 
 .guarantee__title {
-  font-size: min(calc(var(--container) * 0.033), 5.2vh);
+  font-size: min(calc(var(--container) * 0.033), 5.2svh);
   line-height: 1.2;
   letter-spacing: -0.03em;
   color: var(--color-text);
@@ -62,7 +62,7 @@
 }
 
 .terms__item {
-  padding: clamp(20px, 3.4vh, 32px) 28px clamp(26px, 5vh, 48px);
+  padding: clamp(20px, 3.4svh, 32px) 28px clamp(26px, 5svh, 48px);
 }
 
 .terms__item:first-child {

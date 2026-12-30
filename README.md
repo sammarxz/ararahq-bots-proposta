@@ -41,7 +41,7 @@ js/
 - Cada seção declara seu tema em `data-theme`. Os componentes só usam as variáveis do tema e não sabem em que seção estão.
 - O JavaScript encontra os elementos por `data-*` (`data-scene`, `data-ref`), nunca por classes de estilo.
 - Uma cena é uma função que recebe a seção e devolve `{ el, measure, update, leave }`. O loop em `core/scroll-engine.js` calcula o progresso; a cena só desenha.
-- Com "reduzir movimento" ligado, as cenas não ficam presas: cada seção mostra o estado final e a página rola normalmente.
+- Com "reduzir movimento" ligado, ou em telas com até 480px de altura (celular deitado), as cenas não ficam presas: cada seção mostra o estado final e a página rola normalmente.
 
 ### Para criar uma cena nova
 

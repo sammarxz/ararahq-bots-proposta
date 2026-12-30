@@ -33,6 +33,12 @@
   border-color: var(--color-error);
 }
 
+/* o preenchimento automático não pinta o campo de outra cor */
+.field__input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: inset 0 0 0 60px var(--surface);
+}
+
 .field__input::placeholder {
   color: #7f9194;
 }

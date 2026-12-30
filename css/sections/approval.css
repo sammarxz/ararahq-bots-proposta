@@ -9,7 +9,7 @@
 }
 
 .approval__stage {
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .approval__sign {
@@ -28,7 +28,7 @@
   align-self: end;
   margin-left: -0.04em;
   padding-bottom: var(--stage-pad);
-  font-size: min(calc(var(--container) * 0.06), 10.4vh);
+  font-size: min(calc(var(--container) * 0.06), 10.4svh);
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
@@ -41,10 +41,10 @@
 /* entra no lugar da placa, depois que ela cai */
 .approval__outro {
   position: absolute;
-  top: calc(var(--nav-height) + clamp(40px, 9vh, 96px));
+  top: calc(var(--nav-height) + clamp(40px, 9svh, 96px));
   left: 0;
   width: 44%;
-  font-size: min(calc(var(--container) * 0.043), 7vh);
+  font-size: min(calc(var(--container) * 0.043), 7svh);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -70,7 +70,7 @@
 
   .approval__title {
     padding-bottom: 18px;
-    font-size: min(calc(var(--container) * 0.118), 6vh);
+    font-size: min(calc(var(--container) * 0.118), 6svh);
   }
 
   .approval__outro {
@@ -94,10 +94,8 @@
 }
 
 .is-static .approval__title {
-  position: sticky;
-  top: var(--nav-height);
   align-self: start;
-  padding-top: clamp(48px, 11vh, 118px);
+  padding-top: clamp(48px, 11svh, 118px);
 }
 
 .is-static .approval__outro {
@@ -109,13 +107,20 @@
   transform: none;
 }
 
+/* a conversa ocupa as duas linhas, ao lado do título e do texto que fecha a seção */
+@media (min-width: 801px) {
+  .is-static .approval__content {
+    grid-template-rows: auto 1fr;
+  }
+
+  .is-static .approval .device-frame {
+    grid-row: 1 / span 2;
+  }
+}
+
 @media (max-width: 800px) {
   .is-static .approval__content {
     grid-template: none / 1fr;
-  }
-
-  .is-static .approval__title {
-    position: static;
   }
 
   .is-static .approval__outro {

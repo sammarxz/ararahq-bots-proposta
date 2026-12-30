@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="pt-BR">
+<!-- sem JavaScript a página fica estática; o script no fim do head liga as cenas -->
+<html lang="pt-BR" class="is-static">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050A0B">
+  <meta name="theme-color" content="#f3b64b">
   <meta name="description" content="A IA da Arara faz o trabalho de computador e telefone das vagas que você ia abrir. A partir de R$ 20 mil por mês, com a implantação incluída.">
   <title>AraraHQ · Pode tirar a placa</title>
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -39,7 +40,19 @@
   <link rel="stylesheet" href="css/sections/closing.css">
   <link rel="stylesheet" href="css/utilities.css">
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js" onerror="document.documentElement.className = 'is-static'"></script>
+  <script>
+    // Roda antes da primeira pintura, para a placa já nascer cobrindo a tela.
+    // Em telas muito baixas (celular deitado) as cenas não cabem: fica o modo estático.
+    (function (root) {
+      root.style.setProperty('--vw', root.clientWidth + 'px');
+      if (matchMedia('(prefers-reduced-motion: reduce), (max-height: 480px)').matches) return;
+      root.classList.replace('is-static', 'is-animated');
+      document.fonts.load('800 40px "Barlow Condensed"', 'CONTRATA-SE').then(function (faces) {
+        if (faces.length) root.classList.add('is-sign-font-ready');
+      }, function () {});
+    })(document.documentElement);
+  </script>
 </head>
 <body id="topo">
   <a class="skip-link" href="#conteudo" data-native>Pular para o conteúdo</a>
@@ -86,7 +99,7 @@
                 <img class="button__face" src="assets/img/micael-marques.webp" alt="" width="44" height="44">
                 Fazer a conta das vagas <span aria-hidden="true">→</span>
               </a>
-              <p class="offer__terms">30 min com Micael Marques, fundador. Sem custo.<br>Não se pagou em 90 dias, paramos de cobrar.</p>
+              <p class="offer__terms">30 min com Micael Marques, fundador. Sem&nbsp;custo.<span class="u-wide-only"><br>Não se pagou em 90 dias, paramos de cobrar.</span></p>
             </div>
           </div>
         </div>
@@ -603,7 +616,7 @@
             <img class="booking__photo" src="assets/img/micael-marques.webp" alt="" width="72" height="72">
             <div>
               <p class="booking__name">Micael Marques, fundador</p>
-              <p class="booking__bio">Já ajudei empresas a perder menos cliente, responder mais rápido e organizar a operação. Em 30&nbsp;minutos, você vê meus 9&nbsp;agentes trabalhando e sai sabendo se a conta fecha num processo seu.</p>
+              <p class="booking__bio"><span class="u-wide-only">Já ajudei empresas a perder menos cliente, responder mais rápido e organizar a operação. </span>Em 30&nbsp;minutos, você vê meus 9&nbsp;agentes trabalhando e sai sabendo se a conta fecha num processo seu.</p>
             </div>
           </div>
         </div>
@@ -717,19 +730,19 @@
             <form class="booking__contact" data-ref="contact" novalidate>
               <label class="field">
                 <span class="field__label">Nome</span>
-                <input class="field__input" name="nome" type="text" autocomplete="name" required>
+                <input class="field__input" name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
               </label>
               <label class="field">
                 <span class="field__label">Empresa</span>
-                <input class="field__input" name="empresa" type="text" autocomplete="organization" required>
+                <input class="field__input" name="empresa" type="text" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required>
               </label>
               <label class="field">
                 <span class="field__label">E-mail profissional</span>
-                <input class="field__input" name="email" type="email" autocomplete="email" required>
+                <input class="field__input" name="email" type="email" autocomplete="email" enterkeyhint="next" required>
               </label>
               <label class="field">
                 <span class="field__label">WhatsApp</span>
-                <input class="field__input" name="whatsapp" type="tel" autocomplete="tel-national" placeholder="(11) 99999-9999" required>
+                <input class="field__input" name="whatsapp" type="tel" autocomplete="tel-national" enterkeyhint="done" placeholder="(11) 99999-9999" required>
               </label>
               <p class="booking__message" data-ref="message" role="status"></p>
               <button class="button button--lg" type="submit">Ver horários <span aria-hidden="true">→</span></button>
@@ -812,12 +825,12 @@
           <span class="closing__cursor" data-ref="cursor" aria-hidden="true"></span>
         </h2>
         <!-- data-reveal-at: em que ponto da digitação do título o bloco entra -->
-        <p class="closing__text reveal" data-reveal-at="0.5">Em 30&nbsp;minutos com o Micael, você vê os 9&nbsp;agentes trabalhando e sai sabendo se a conta fecha num processo seu.</p>
-        <div class="closing__actions reveal" data-reveal-at="0.78">
+        <p class="closing__text reveal" data-reveal-at="0.3">Em 30&nbsp;minutos com o Micael, você vê os 9&nbsp;agentes trabalhando e sai sabendo se a conta fecha num processo seu.</p>
+        <div class="closing__actions reveal" data-reveal-at="0.45">
           <a class="button button--lg" href="#agendar">Fazer a conta das vagas <span aria-hidden="true">→</span></a>
           <button class="button button--lg button--secondary" type="button" data-opens="exemplo">Ver um exemplo da conta</button>
         </div>
-        <p class="closing__note reveal" data-reveal-at="1">Sem custo. Não se pagou em 90&nbsp;dias, paramos de cobrar.</p>
+        <p class="closing__note reveal" data-reveal-at="0.6">Sem custo. Não se pagou em 90&nbsp;dias, paramos de cobrar.</p>
       </div>
     </section>
   </main>

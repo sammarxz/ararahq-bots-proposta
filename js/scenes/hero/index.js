@@ -135,6 +135,7 @@ export function createHeroScene(root, { isStatic, pageScroll }) {
 
     const shrunk = smoothstep(progressIn(progress, 0, TIMING.shrunk));
     const box = sign.shrink(shrunk);
+    root.toggleAttribute('data-nav-covered', box.y < viewport.navHeight / 2);
     const pose = signPose(progress, layout, viewport);
     pose.angle += swing.step(pose.x, dt) * progressIn(progress, TIMING.lift, TIMING.lift + 0.08);
 
@@ -149,6 +150,7 @@ export function createHeroScene(root, { isStatic, pageScroll }) {
   function leave() {
     flight.style.visibility = 'hidden';
     sign.hideOverlay();
+    root.removeAttribute('data-nav-covered');
   }
 
   return { el: root, damping: DAMPING, measure, update, leave };

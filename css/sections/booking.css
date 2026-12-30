@@ -4,7 +4,7 @@
    ========================================================================== */
 
 .booking {
-  --booking-top: calc(var(--nav-height) + clamp(40px, 7vh, 68px));
+  --booking-top: calc(var(--nav-height) + clamp(40px, 7svh, 68px));
 }
 
 .booking__content {
@@ -43,7 +43,7 @@
   display: flex;
   gap: 24px;
   margin: 0 calc(-1 * var(--column-gap)) 0 calc(-1 * var(--guide-edge));
-  padding: clamp(32px, 5.4vh, 52px) var(--column-gap) 0 var(--guide-edge);
+  padding: clamp(32px, 5.4svh, 52px) var(--column-gap) 0 var(--guide-edge);
   border-top: 1px solid var(--guide-line);
 }
 
@@ -93,6 +93,32 @@
   letter-spacing: -0.03em;
   outline: 0;
   text-wrap: balance;
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+/* o passo entra pelo lado para onde a pessoa está indo */
+.booking[data-direction] [data-step] {
+  --from: 16px;
+  transition:
+    opacity 0.22s,
+    transform 0.22s var(--ease-soft);
+}
+
+.booking[data-direction="back"] [data-step] {
+  --from: -16px;
+}
+
+@starting-style {
+  .booking[data-direction] [data-step] {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking[data-direction] [data-step] {
+    --from: 0px !important;
+  }
 }
 
 .booking__hint {
@@ -115,6 +141,10 @@
   min-height: 1.5em;
   font-size: 16px;
   color: var(--accent);
+}
+
+.booking__message.is-error {
+  color: var(--color-error);
 }
 
 .booking__legal {
@@ -165,7 +195,18 @@
     height: 52px;
   }
 
+  /* nome e cargo na mesma linha, até em telas de 320px */
+  .booking__name {
+    font-size: clamp(16px, 5vw, 19px);
+    white-space: nowrap;
+  }
+
   .booking__form {
     padding: 44px 0 40px;
+  }
+
+  /* o aviso ocupa duas linhas aqui: com o lugar guardado, o botão não desce */
+  .booking__message {
+    min-height: 3.1em;
   }
 }

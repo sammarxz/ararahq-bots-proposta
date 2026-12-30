@@ -36,9 +36,11 @@
   font-size: 16px;
 }
 
-.site-footer__link:hover,
-.site-footer__top:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__link:hover,
+  .site-footer__top:hover {
+    color: var(--accent);
+  }
 }
 
 .site-footer__bottom {
@@ -57,6 +59,14 @@
   width: 100%;
   height: clamp(110px, 15.5vw, 250px);
   border-top: 1px solid var(--guide-line);
+}
+
+/* 44px de altura para o dedo */
+@media (pointer: coarse) {
+  .site-footer__link,
+  .site-footer__top {
+    padding-block: 10px;
+  }
 }
 
 @media (max-width: 800px) {

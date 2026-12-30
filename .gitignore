@@ -4,3 +4,5 @@ Thumbs.db
 .vscode/
 .idea/
 node_modules/
+.claude/
+skills-lock.json

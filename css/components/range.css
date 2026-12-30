@@ -17,7 +17,7 @@
     linear-gradient(var(--accent), var(--accent)) 0 50% / var(--range-fill, 26%) 2px no-repeat,
     linear-gradient(rgba(155, 232, 234, 0.24), rgba(155, 232, 234, 0.24)) 0 50% / 100% 2px no-repeat;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .range__input:active {

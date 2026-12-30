@@ -1,5 +1,5 @@
 import { qs, qsa, ref, refs } from './core/dom.js';
-import { applyEnvClasses, env } from './core/env.js';
+import { env } from './core/env.js';
 import { createPageScroll } from './core/page-scroll.js';
 import { createScrollEngine } from './core/scroll-engine.js';
 import { readViewport, syncViewportWidth } from './core/viewport.js';
@@ -63,6 +63,7 @@ function initComponents() {
     nav,
     sections: qsa('section[data-theme], footer[data-theme]'),
     progressBars: refs(document, 'progress'),
+    themeColor: qs('meta[name="theme-color"]'),
     engine,
   });
   initAnchors(pageScroll);
@@ -77,12 +78,13 @@ function initEffects() {
   createDotWordmark(qs('[data-wordmark]'), env);
 }
 
-applyEnvClasses();
 syncViewportWidth();
 initComponents();
 
 fontsReady().then(() => {
   initScenes();
+  // as camadas do hero só ficam fixas depois que as cenas desenharam o primeiro quadro
+  engine.onFrame(() => document.documentElement.classList.add('is-running'));
   engine.start();
   initEffects();
 });
